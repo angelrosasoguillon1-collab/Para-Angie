@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Angie con Amor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe5ec;
+            color: #4a4a4a;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #ffb3c6;
+        }
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .heart {
+            color: #ff4d6d;
+            font-size: 50px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        /* Estilos del Contador */
+        .contador-box {
+            background-color: #fff0f3;
+            border: 1px dashed #ff758f;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .numero-dias {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff4d6d;
+            display: block;
+        }
+        .texto-dias {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .btn-sorpresa {
+            background-color: #ff758f;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 117, 143, 0.4);
+            margin-top: 10px;
+        }
+        .btn-sorpresa:hover {
+            background-color: #ff4d6d;
+        }
+        #mensaje-oculto {
+            display: none;
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #fff0f3;
+            border-left: 5px solid #ff4d6d;
+            border-radius: 5px;
+            font-style: italic;
+            animation: fadeIn 1s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="heart">❤️</div>
+        <h1>Para Angie</h1>
+        <p>Porque los detalles más bonitos son los que se hacen con el corazón, quería construir este rinconcito en internet para ti.</p>
+        
+        <!-- Sección del Contador -->
+        <div class="contador-box">
+            <span class="numero-dias" id="dias-contados">0</span>
+            <span class="texto-dias">Días hablando y sonriendo contigo ✨</span>
+        </div>
+
+        <button class="btn-sorpresa" onclick="activarSorpresa()">Haz clic aquí</button>
+
+        <div id="mensaje-oculto">
+            Solo para decirte lo importante y especial que eres para mí, para agradecerte por cambiar mi vida entera y por hacer de ella algo mejor. Se que unas simples palabras o simples actos cualquiera no demostraran al 100% cuanto vales para mí y cuanto te amo...sí, es una sifra muy grande, aun así estoy despuesto a recordarte cada día cuanto vales para mí y que tan importante eres para todos        </div>
+    </div>
+
+    <!-- Audio de la canción (YouTube de fondo) -->
+    <!-- Nota: Usamos una versión limpia de YouTube embebida para el audio -->
+    <iframe id="musica" width="1" height="1" src="https://www.youtube.com/embed/gHk_979fS_Q?enablejsapi=1" frameborder="0" style="display: none;"></iframe>
+
+    <script>
+        // Función para el contador de días
+        function calcularDias() {
+            const fechaInicio = new Date('2025-09-03T00:00:00');
+            const fechaActual = new Date();
+            
+            // Diferencia en milisegundos
+            const diferenciaMs = fechaActual - fechaInicio;
+            // Conversión a días enteros
+            const dias = Math.floor(diferenciaMs / (1000 * 60 * 60 * 24));
+            
+            document.getElementById('dias-contados').innerText = dias;
+        }
+
+        // Ejecutar el contador al cargar la página
+        calcularDias();
+
+        // Función que muestra el mensaje y reproduce la canción
+        function activarSorpresa() {
+            var mensaje = document.getElementById("mensaje-oculto");
+            var iframe = document.getElementById("musica");
+            
+            // Mostrar u ocultar mensaje
+            if (mensaje.style.display === "none" || mensaje.style.display === "") {
+                mensaje.style.display = "block";
+                // Añade la instrucción de autoreproducir al iframe
+                iframe.src += "&autoplay=1";
+            } else {
+                mensaje.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
